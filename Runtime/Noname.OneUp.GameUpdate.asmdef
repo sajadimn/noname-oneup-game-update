@@ -1,0 +1,27 @@
+{
+    "name": "Noname.OneUp.GameUpdate",
+    "rootNamespace": "",
+    "references": [
+        "Noname.OneUp.PageManager",
+        "Noname.OneUp.EventManager",
+        "Noname.OneUp.Singleton",
+        "Noname.OneUp.Marketplace",
+        "Noname.OneUp.Analytics",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.google.firebase.app",
+            "expression": "",
+            "define": "ONEUP_FIREBASE"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,46 @@
+{
+  "name": "noname-oneup-game-update",
+  "displayName": "Game Update",
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "Copyright (c) Noname.OneUp All rights reserved. ",
+  "type": "Tools",
+  "category": "Utilities",
+  "description": "This package contains the game update popup: it checks the store for a new version, asks Firebase Remote Config whether this version must update, and shows Update Now and Continue (hidden when the update is forced). On import it copies its art, atlas, animation and prefab into Assets/Settings/GameUpdate, creates UpdateConfigs and adds its texts to the UI table.",
+  "dependencies": {
+    "com.unity.ugui": "2.0.0",
+    "com.unity.localization": "1.5.9"
+  },
+  "gitDependencies": {
+    "noname-oneup-singleton": "https://github.com/sajadimn/noname-oneup-singleton.git",
+    "noname-oneup-event-manager": "https://github.com/sajadimn/noname-oneup-event-manager.git",
+    "noname-oneup-page-manager": "https://github.com/sajadimn/noname-oneup-page-manager.git",
+    "noname-oneup-utility": "https://github.com/sajadimn/noname-oneup-utility.git",
+    "noname-oneup-localization": "https://github.com/sajadimn/noname-oneup-localization.git",
+    "noname-oneup-dotween": "https://github.com/sajadimn/noname-oneup-dotween.git",
+    "noname-oneup-marketplace": "https://github.com/sajadimn/noname-oneup-marketplace.git",
+    "noname-oneup-analytics": "https://github.com/sajadimn/noname-oneup-analytics.git"
+  },
+  "samples": [],
+  "hideInEditor": true,
+  "keywords": [
+    "Noname",
+    "OneUp",
+    "Update",
+    "ForceUpdate",
+    "RemoteConfig",
+    "PopUp"
+  ],
+  "author": {
+    "name": "OneUp",
+    "email": "imani.sajad92@gmail.com",
+    "url": "https://github.com/sajadimn"
+  },
+  "repository": {
+    "url": "https://github.com/sajadimn/noname-oneup-game-update.git",
+    "type": "git"
+  },
+  "publishConfig": {
+    "registry": "https://github.com/sajadimn/noname-oneup-game-update"
+  }
+}

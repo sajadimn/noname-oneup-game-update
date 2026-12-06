@@ -1,0 +1,20 @@
+{
+    "name": "Noname.OneUp.GameUpdate.Editor",
+    "rootNamespace": "",
+    "references": [
+        "Noname.OneUp.GameUpdate",
+        "Unity.Localization",
+        "Unity.Localization.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
