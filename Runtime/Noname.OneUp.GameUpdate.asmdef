@@ -18,7 +18,7 @@
     "defineConstraints": [],
     "versionDefines": [
         {
-            "name": "com.google.firebase.app",
+            "name": "com.google.firebase.remote-config",
             "expression": "",
             "define": "ONEUP_FIREBASE"
         }
