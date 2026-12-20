@@ -36,3 +36,6 @@ if (update != UpdateKind.None)
 ```
 
 ✅️ Tests: `UpdateManager.StoreCheck` replaces the store check, `UpdateManager.Instance.UseDecision(forced)` replaces the Remote Config answer (null to stop), and `UpdateController.StoreAppPage` replaces opening the store page. They are cleared when play starts.
+
+## Changelog
+- 1.0.1: the Firebase code waits for Firebase Remote Config, so a project where another package installs Firebase first no longer shows a compile error while installing.
