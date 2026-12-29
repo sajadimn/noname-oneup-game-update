@@ -2,7 +2,7 @@ Game Update Unity Package
 ===
 
 ## Description
-This package contains the game update popup. It checks the current marketplace for a newer version and asks Firebase Remote Config for the minimum version. When the installed version is below it, the update is forced: Continue is hidden and Back does nothing. Update Now opens the store page. The package loads its config at start and sends its own analytics: `Update:Show`, `Update:Now`, `Update:Later`.
+This package contains the game update popup. It checks the current marketplace for a newer version and asks Firebase Remote Config for the minimum version. When the installed version is below it, the update is forced: Continue is hidden and Back does nothing. Update Now opens the store page. The package loads its config at start and sends its own analytics: `Update:Show`, `Update:Now` and `Update:Later` in GameAnalytics; event `Update` with `Show`, `Now` or `Later` = `1` in Firebase and AppMetrica.
 
 ## How to use
 First, to fix Git Dependencies, copy the link below and add it to your project via Unity Package Manager: [Installing from a Git URL](https://docs.unity3d.com/Manual/upm-ui-giturl.html)
@@ -38,5 +38,6 @@ if (update != UpdateKind.None)
 ✅️ Tests: `UpdateManager.StoreCheck` replaces the store check, `UpdateManager.Instance.UseDecision(forced)` replaces the Remote Config answer (null to stop), and `UpdateController.StoreAppPage` replaces opening the store page. They are cleared when play starts.
 
 ## Changelog
+- 1.0.3: in Firebase and AppMetrica the popup sends one event, `Update`, with the action inside (`Show`, `Later` or `Now` = `1`), instead of `Update_Show`, `Update_Later` and `Update_Now`. GameAnalytics keeps `Update:Show`, `Update:Later` and `Update:Now`.
 - 1.0.2: when the project has no `UI` table, setup creates it in `Assets/Localization/Tables` with English and Persian tables, then adds its texts; a missing English or Persian table in an existing `UI` table is added too.
 - 1.0.1: the Firebase code waits for Firebase Remote Config, so a project where another package installs Firebase first no longer shows a compile error while installing.
