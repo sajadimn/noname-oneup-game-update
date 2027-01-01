@@ -24,6 +24,8 @@ On import (or with `OneUp/Game Update/Setup`) the package adds only what the pro
 3. `UpdateConfigs` into `Assets/Settings/GameUpdate/Resources`: `minimumVersionKey` (the Remote Config key, `minimum_version` by default) and `fetchTimeoutSeconds` (5 by default).
 4. The `UPDATE_TITLE`, `UPDATE_DESCRIPTION`, `UPDATE_NOW` and `CONTINUE` texts (English and Persian) into the project's `UI` table when the key is missing. If the project has no `UI` table, setup creates it in `Assets/Localization/Tables` (English and Persian) first.
 
+**A game with its own update popup:** create `UpdateConfigs` first (`Create/Configs/Update`, in a `Resources` folder) and turn off `usePackagePopUp`, then add the package. Setup then adds no popup, art or texts. In a project that already has them, turn it off and delete `Assets/Settings/GameUpdate/Prefabs`, `Sprites` and `Animations`. Ask `UpdateManager.Instance.CheckAsync()` or `InitializeAsync()` and show your popup.
+
 In Firebase Remote Config, set `minimum_version` (for example `1.5.0`) to force every older version to update.
 
 ## Examples
@@ -38,6 +40,7 @@ if (update != UpdateKind.None)
 ✅️ Tests: `UpdateManager.StoreCheck` replaces the store check, `UpdateManager.Instance.UseDecision(forced)` replaces the Remote Config answer (null to stop), and `UpdateController.StoreAppPage` replaces opening the store page. They are cleared when play starts.
 
 ## Changelog
+- 1.1.0: `usePackagePopUp` in `UpdateConfigs` (on by default): turn it off when the game has its own update popup, and setup adds only the config.
 - 1.0.4: web builds never check for an update (`UpdateManager.IsSupported` is false there): the page always opens the newest version.
 - 1.0.3: in Firebase and AppMetrica the popup sends one event, `Update`, with the action inside (`Show`, `Later` or `Now` = `1`), instead of `Update_Show`, `Update_Later` and `Update_Now`. GameAnalytics keeps `Update:Show`, `Update:Later` and `Update:Now`.
 - 1.0.2: when the project has no `UI` table, setup creates it in `Assets/Localization/Tables` with English and Persian tables, then adds its texts; a missing English or Persian table in an existing `UI` table is added too.
