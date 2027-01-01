@@ -24,11 +24,14 @@ public static class GameUpdateSetup
     public static List<string> Missing()
     {
         List<string> missing = new List<string>();
-        foreach (string file in GameUpdateAssetInstaller.Missing())
-            missing.Add("File " + file);
-
         if (GameUpdateConfigInstaller.IsMissing())
             missing.Add("Config " + nameof(UpdateConfigs));
+
+        if (!GameUpdateConfigInstaller.UsesPackagePopUp())
+            return missing;
+
+        foreach (string file in GameUpdateAssetInstaller.Missing())
+            missing.Add("File " + file);
 
         missing.AddRange(GameUpdateTextInstaller.Missing());
         return missing;
@@ -36,9 +39,12 @@ public static class GameUpdateSetup
 
     public static bool Run()
     {
-        bool changed = GameUpdateAssetInstaller.Install();
-        changed |= GameUpdateConfigInstaller.Install();
-        changed |= GameUpdateTextInstaller.Install();
+        bool changed = GameUpdateConfigInstaller.Install();
+        if (GameUpdateConfigInstaller.UsesPackagePopUp())
+        {
+            changed |= GameUpdateAssetInstaller.Install();
+            changed |= GameUpdateTextInstaller.Install();
+        }
 
         if (changed)
             AssetDatabase.SaveAssets();
