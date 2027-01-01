@@ -1,3 +1,6 @@
+#if ONEUP_FIREBASE && UNITY_WEBGL && !UNITY_EDITOR
+#undef ONEUP_FIREBASE
+#endif
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -40,8 +43,23 @@ public class UpdateManager : Singleton<UpdateManager>
         return configs;
     }
 
+    public static bool IsSupported
+    {
+        get
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return false;
+#else
+            return true;
+#endif
+        }
+    }
+
     public async Task<UpdateKind> CheckAsync()
     {
+        if (!IsSupported)
+            return UpdateKind.None;
+
         bool available = await IsStoreUpdateAvailableAsync();
         if (!available)
             return UpdateKind.None;
@@ -51,6 +69,9 @@ public class UpdateManager : Singleton<UpdateManager>
 
     public Task<bool> InitializeAsync()
     {
+        if (!IsSupported)
+            return Task.FromResult(false);
+
         if (initialization == null)
         {
             UpdateConfigs updateConfigs = GetConfigs();

@@ -38,6 +38,7 @@ if (update != UpdateKind.None)
 ✅️ Tests: `UpdateManager.StoreCheck` replaces the store check, `UpdateManager.Instance.UseDecision(forced)` replaces the Remote Config answer (null to stop), and `UpdateController.StoreAppPage` replaces opening the store page. They are cleared when play starts.
 
 ## Changelog
+- 1.0.4: web builds never check for an update (`UpdateManager.IsSupported` is false there): the page always opens the newest version.
 - 1.0.3: in Firebase and AppMetrica the popup sends one event, `Update`, with the action inside (`Show`, `Later` or `Now` = `1`), instead of `Update_Show`, `Update_Later` and `Update_Now`. GameAnalytics keeps `Update:Show`, `Update:Later` and `Update:Now`.
 - 1.0.2: when the project has no `UI` table, setup creates it in `Assets/Localization/Tables` with English and Persian tables, then adds its texts; a missing English or Persian table in an existing `UI` table is added too.
 - 1.0.1: the Firebase code waits for Firebase Remote Config, so a project where another package installs Firebase first no longer shows a compile error while installing.
